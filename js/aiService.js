@@ -31,7 +31,7 @@ const FOOD_DISAMBIGUATION_MAP = {
     englishName: "Ube (Purple Yam)",
     category: "채소류",
     emoji: "🍠",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Kambar_wh.jpg/640px-Kambar_wh.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Dioscorea_alata_-_Purple_yam_tuber_-_Mindanao%2C_Philippines.jpg/960px-Dioscorea_alata_-_Purple_yam_tuber_-_Mindanao%2C_Philippines.jpg",
     themeColor: "#7c3aed", // Vivid Purple
     peakMonths: [8, 9, 10, 11],
     energyPer100g: "118 kcal",

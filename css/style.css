@@ -50,6 +50,12 @@ body {
   max-width: 100%;
 }
 
+.aspect-a4-landscape {
+  width: 1123px;
+  min-height: 794px;
+  max-width: 100%;
+}
+
 .aspect-screen {
   width: 1050px;
   min-height: 590px;
@@ -139,16 +145,13 @@ body {
 .border-theme-primary { border-color: var(--primary-color); }
 .border-theme-border { border-color: var(--primary-border); }
 
-/* 인쇄용 CSS (A4 1페이지에 딱 맞게 출력 - 2페이지 분할 방지) */
+/* 인쇄용 CSS (A4 세로/가로 1페이지에 딱 맞게 출력 - 2페이지 분할 방지) */
 @media print {
   @page {
-    size: A4 portrait;
     margin: 0 !important;
   }
 
   html, body {
-    width: 210mm !important;
-    height: 297mm !important;
     margin: 0 !important;
     padding: 0 !important;
     overflow: hidden !important;
@@ -164,16 +167,17 @@ body {
   #appRoot, main, .print-container, #posterWrapper, #posterCanvas {
     display: flex !important;
     flex-direction: column !important;
-    justify-content: center !important;
+    justify-content: flex-start !important;
     align-items: center !important;
     padding: 0 !important;
     margin: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
-    height: 100% !important;
+    height: auto !important;
     box-shadow: none !important;
     border: none !important;
     background: transparent !important;
+    overflow: visible !important;
   }
 
   .aspect-a4 {
@@ -182,7 +186,27 @@ body {
     max-height: 297mm !important;
     min-height: unset !important;
     margin: 0 auto !important;
-    padding: 10mm 12mm !important;
+    padding: 8mm 11mm !important;
+    border-radius: 0 !important;
+    border-width: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    page-break-after: avoid !important;
+    page-break-inside: avoid !important;
+    page-break-before: avoid !important;
+    break-after: avoid !important;
+    break-inside: avoid !important;
+    break-before: avoid !important;
+    overflow: hidden !important;
+  }
+
+  .aspect-a4-landscape {
+    width: 297mm !important;
+    height: 210mm !important;
+    max-height: 210mm !important;
+    min-height: unset !important;
+    margin: 0 auto !important;
+    padding: 8mm 11mm !important;
     border-radius: 0 !important;
     border-width: 0 !important;
     box-shadow: none !important;
@@ -201,7 +225,7 @@ body {
     height: 210mm !important;
     max-height: 210mm !important;
     min-height: unset !important;
-    padding: 10mm 12mm !important;
+    padding: 8mm 11mm !important;
     box-sizing: border-box !important;
     page-break-after: avoid !important;
     break-inside: avoid !important;

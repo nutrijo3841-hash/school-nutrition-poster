@@ -110,17 +110,20 @@
         
         <!-- 폼팩터 버튼 그룹 -->
         <div class="flex items-center gap-1.5 overflow-x-auto">
-          <span class="text-xs font-bold text-slate-500 mr-1 flex items-center gap-1">
-            <span>📐</span> 규격:
+          <span class="text-xs font-bold text-slate-500 mr-1 flex items-center gap-1 shrink-0">
+            <span>📐</span> 인쇄·화면 규격:
           </span>
-          <button data-formfactor="a4" class="formfactor-btn px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-slate-900 text-white shadow-sm">
-            <span>📄</span> A4 포스터 (게시판/인쇄용)
+          <button data-formfactor="a4" class="formfactor-btn px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-slate-900 text-white shadow-sm shrink-0">
+            <span>📄</span> A4 세로 (1장 인쇄)
           </button>
-          <button data-formfactor="screen" class="formfactor-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white text-slate-700 border border-slate-200 hover:border-slate-300">
-            <span>📺</span> 16:9 모니터 (급식실 TV 송출)
+          <button data-formfactor="a4-landscape" class="formfactor-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white text-slate-700 border border-slate-200 hover:border-slate-300 shrink-0">
+            <span>🖼️</span> A4 가로 (1장 인쇄)
           </button>
-          <button data-formfactor="square" class="formfactor-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white text-slate-700 border border-slate-200 hover:border-slate-300">
-            <span>📱</span> 1:1 카드뉴스 (e알리미/가정통신)
+          <button data-formfactor="screen" class="formfactor-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white text-slate-700 border border-slate-200 hover:border-slate-300 shrink-0">
+            <span>📺</span> 16:9 모니터 (TV 송출)
+          </button>
+          <button data-formfactor="square" class="formfactor-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white text-slate-700 border border-slate-200 hover:border-slate-300 shrink-0">
+            <span>📱</span> 1:1 카드뉴스 (가정통신)
           </button>
         </div>
 
@@ -296,12 +299,12 @@
             <span>🔍</span> 인터넷에서 고화질 사진 바로 찾기:
           </span>
           <div class="flex items-center gap-2">
-            <button id="searchNaverImgBtn" class="flex-1 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 py-1.5 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 shadow-2xs">
+            <a id="searchNaverImgBtn" href="https://search.naver.com/search.naver?where=image&query=%EC%8B%9D%EC%9E%AC%EB%A3%8C" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 shadow-2xs cursor-pointer no-underline">
               <span>🟢</span> 네이버 이미지 검색
-            </button>
-            <button id="searchGoogleImgBtn" class="flex-1 bg-white hover:bg-sky-50 text-sky-800 border border-sky-300 py-1.5 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 shadow-2xs">
+            </a>
+            <a id="searchGoogleImgBtn" href="https://www.google.com/search?tbm=isch&q=%EC%8B%9D%EC%9E%AC%EB%A3%8C" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white hover:bg-sky-50 text-sky-800 border border-sky-300 py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 shadow-2xs cursor-pointer no-underline">
               <span>🔵</span> 구글 이미지 검색
-            </button>
+            </a>
           </div>
           <p class="text-[10px] text-amber-700 font-medium mt-2 leading-tight">
             💡 <strong>초간편 팁:</strong> 인터넷에서 마음에 드는 사진 우클릭 → <strong>[이미지 복사]</strong> 후, 이 화면에서 키보드 <strong>[Ctrl + V]</strong>만 누르면 바로 쏙 들어옵니다!

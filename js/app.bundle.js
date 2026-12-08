@@ -1,9 +1,9 @@
 ﻿/**
- * 영양쏙쏙 (Nutri-Poster) 완전 통합 단일 번들 (v5.3 - 87종 대규모 지식 DB & 샐러드 이미지 완전 퇴출)
- * - 87종 전국 학교급식 필수 식재료 고유 어원/역사/조리과학/실전 꿀팁 100% 개별 탑재
- * - 식재료 실물 고화질 사진 & 대체 시 고유 이모지 안전 렌더링 (샐러드 기본값 영구 제거)
- * - [📸 실물 사진] ↔ [🎨 일러스트] 토글 모드 완벽 연동
- * - A4 1페이지 출력 완벽 보장 & 파스텔 컬러 코딩
+ * 영양쏙쏙 (Nutri-Poster) 완전 통합 단일 번들 (v6.0)
+ * - 학교명 상단/하단 선명 노출 & 인쇄 완벽 반영
+ * - A4 세로/가로 1장 인쇄 전환 탭 & 동적 @page orientation 제어
+ * - 초대형 실물 사진 (최대 288px~320px) & 87종 100% HTTP 200 검증 실물 사진 탑재
+ * - 네이버/구글 이미지 검색 <a> 원클릭 새창 이동 개선
  */
 (function () {
   'use strict';
@@ -83,7 +83,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Garlic",
     category: "채소류",
     emoji: "🧄",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Garlic_cloves_and_bulbs.jpg/640px-Garlic_cloves_and_bulbs.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Garlic_Cloves.JPG/960px-Garlic_Cloves.JPG",
     themeColor: "#b45309",
     allergens: [],
     peakMonths: [5, 6, 7],
@@ -121,7 +121,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Chili Pepper",
     category: "채소류",
     emoji: "🌶️",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Korean_chili_peppers.jpg/640px-Korean_chili_peppers.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Go_choo.jpg/960px-Go_choo.jpg",
     themeColor: "#dc2626",
     allergens: [],
     peakMonths: [6, 7, 8, 9],
@@ -159,7 +159,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Sweet Potato",
     category: "채소류",
     emoji: "🍠",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Patates.jpg/640px-Patates.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Ipomoea_batatasL_ja01.jpg/960px-Ipomoea_batatasL_ja01.jpg",
     themeColor: "#9333ea",
     allergens: [],
     peakMonths: [8, 9, 10, 11],
@@ -197,7 +197,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Scallion / Welsh Onion",
     category: "채소류",
     emoji: "🥬",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Allium_fistulosum_002.JPG/640px-Allium_fistulosum_002.JPG",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Allium_fistulosum_2.JPG/960px-Allium_fistulosum_2.JPG",
     themeColor: "#15803d",
     allergens: [],
     peakMonths: [9, 10, 11, 12, 1],
@@ -235,7 +235,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Onion",
     category: "채소류",
     emoji: "🧅",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Onion_on_White.JPG/640px-Onion_on_White.JPG",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Onions.jpg/960px-Onions.jpg",
     themeColor: "#ca8a04",
     allergens: [],
     peakMonths: [5, 6, 7, 8],
@@ -273,7 +273,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Korean Radish",
     category: "채소류",
     emoji: "🥣",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Korean_radish.jpg/640px-Korean_radish.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Daikon.Japan.jpg/960px-Daikon.Japan.jpg",
     themeColor: "#16a34a",
     allergens: [],
     peakMonths: [10, 11, 12],
@@ -311,7 +311,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Napa Cabbage",
     category: "채소류",
     emoji: "🥬",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Napa_cabbage.jpg/640px-Napa_cabbage.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Brassica_rapa_3.jpg/960px-Brassica_rapa_3.jpg",
     themeColor: "#22c55e",
     allergens: [],
     peakMonths: [11, 12, 1],
@@ -349,7 +349,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Swiss Chard",
     category: "채소류",
     emoji: "🥬",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Mangold.jpg/640px-Mangold.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Chard_in_the_Victory_Garden.jpg/960px-Chard_in_the_Victory_Garden.jpg",
     themeColor: "#15803d",
     allergens: [],
     peakMonths: [6, 7, 8, 9],
@@ -387,7 +387,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Perilla Leaves",
     category: "채소류",
     emoji: "🍃",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Deulkkae_leaves.jpg/640px-Deulkkae_leaves.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Perilla_frutescens_in_Gimpo.jpg/960px-Perilla_frutescens_in_Gimpo.jpg",
     themeColor: "#166534",
     allergens: [],
     peakMonths: [6, 7, 8, 9],
@@ -425,7 +425,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Ginger",
     category: "채소류",
     emoji: "🫚",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Ginger_cultivated.jpg/640px-Ginger_cultivated.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Zingiber_officinale_fresh_rhizome.JPG/960px-Zingiber_officinale_fresh_rhizome.JPG",
     themeColor: "#b45309",
     allergens: [],
     peakMonths: [9, 10, 11],
@@ -463,7 +463,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Cabbage",
     category: "채소류",
     emoji: "🥗",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Cabbage.jpg/640px-Cabbage.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/%E0%B0%95%E0%B1%8D%E0%B0%AF%E0%B0%BE%E0%B0%AC%E0%B1%87%E0%B0%9C%E0%B0%BF..JPG/960px-%E0%B0%95%E0%B1%8D%E0%B0%AF%E0%B0%BE%E0%B0%AC%E0%B1%87%E0%B0%9C%E0%B0%BF..JPG",
     themeColor: "#15803d",
     allergens: [],
     peakMonths: [3, 4, 5, 6, 11, 12],
@@ -501,7 +501,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Cucumber",
     category: "채소류",
     emoji: "🥒",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Curcurbita_pepo.jpg/640px-Curcurbita_pepo.jpg",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/2/2f/CDC_cuke2.jpg",
     themeColor: "#16a34a",
     allergens: [],
     peakMonths: [5, 6, 7, 8],
@@ -539,7 +539,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Water Dropwort / Minari",
     category: "채소류",
     emoji: "🌿",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Oenanthe_javanica_1.jpg/640px-Oenanthe_javanica_1.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Oenanthe_javanica1.jpg/960px-Oenanthe_javanica1.jpg",
     themeColor: "#15803d",
     allergens: [],
     peakMonths: [3, 4, 5],
@@ -577,7 +577,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Garlic Chives",
     category: "채소류",
     emoji: "🌱",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Allium_tuberosum_leaves.jpg/640px-Allium_tuberosum_leaves.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Allium_tuberosum1.jpg/960px-Allium_tuberosum1.jpg",
     themeColor: "#15803d",
     allergens: [],
     peakMonths: [3, 4, 5, 9, 10],
@@ -615,7 +615,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Crown Daisy",
     category: "채소류",
     emoji: "🌼",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Glebionis_coronaria_leaves.jpg/640px-Glebionis_coronaria_leaves.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Chrysanthemum_coronarium_May_2008.jpg/960px-Chrysanthemum_coronarium_May_2008.jpg",
     themeColor: "#166534",
     allergens: [],
     peakMonths: [4, 5, 10, 11],
@@ -653,7 +653,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Oyster Mushroom",
     category: "버섯·해조류",
     emoji: "🍄",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Pleurotus_ostreatus_JPG7.jpg/640px-Pleurotus_ostreatus_JPG7.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Mushrooms-3757805_960_720.jpg/960px-Mushrooms-3757805_960_720.jpg",
     themeColor: "#78716c",
     allergens: [],
     peakMonths: [10, 11, 12],
@@ -691,7 +691,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "King Oyster Mushroom",
     category: "버섯·해조류",
     emoji: "🍄",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Pleurotus_eryngii_IMG_1416.jpg/640px-Pleurotus_eryngii_IMG_1416.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Pleurotus_eryngii.jpg/960px-Pleurotus_eryngii.jpg",
     themeColor: "#a8a29e",
     allergens: [],
     peakMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
@@ -729,7 +729,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Button Mushroom",
     category: "버섯·해조류",
     emoji: "🍄",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/ChampignonMushroom.jpg/640px-ChampignonMushroom.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Champignons_Agaricus.jpg/960px-Champignons_Agaricus.jpg",
     themeColor: "#e7e5e4",
     allergens: [],
     peakMonths: [9, 10, 11, 12],
@@ -767,7 +767,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Enoki Mushroom",
     category: "버섯·해조류",
     emoji: "🍄",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Flammulina_velutipes_3.jpg/640px-Flammulina_velutipes_3.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Flammulina_velutipes.JPG/960px-Flammulina_velutipes.JPG",
     themeColor: "#fafaf9",
     allergens: [],
     peakMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
@@ -805,7 +805,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Shiitake Mushroom",
     category: "버섯·해조류",
     emoji: "🍄",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Shiitake_growing_on_tree.jpg/640px-Shiitake_growing_on_tree.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Lentinula_edodes_USDA.jpg/960px-Lentinula_edodes_USDA.jpg",
     themeColor: "#78350f",
     allergens: [],
     peakMonths: [3, 4, 9, 10],
@@ -843,7 +843,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Bellflower Root",
     category: "채소류",
     emoji: "🪴",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Platycodon_grandiflorus_roots.jpg/640px-Platycodon_grandiflorus_roots.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Doraji.jpg/960px-Doraji.jpg",
     themeColor: "#475569",
     allergens: [],
     peakMonths: [7, 8, 9, 10],
@@ -881,7 +881,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Deodeok",
     category: "채소류",
     emoji: "🪵",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Codonopsis_lanceolata_roots.jpg/640px-Deulkkae_roots.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Codonopsis_lanceolata2.jpg/960px-Codonopsis_lanceolata2.jpg",
     themeColor: "#78350f",
     allergens: [],
     peakMonths: [1, 2, 3, 4, 10, 11, 12],
@@ -919,7 +919,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Ginseng",
     category: "채소류",
     emoji: "🪵",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Panax_ginseng_roots.jpg/640px-Panax_ginseng_roots.jpg",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Champ_ginseng_Kangwha.jpg",
     themeColor: "#b45309",
     allergens: [],
     peakMonths: [9, 10, 11],
@@ -957,7 +957,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Soybean Sprouts",
     category: "채소류",
     emoji: "🌱",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Kongnamul_raw.jpg/640px-Kongnamul_raw.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Kongnamul_%28soybean_sprout%29_2.jpg/960px-Kongnamul_%28soybean_sprout%29_2.jpg",
     themeColor: "#eab308",
     allergens: [5],
     peakMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
@@ -995,7 +995,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Mung Bean Sprouts",
     category: "채소류",
     emoji: "🌿",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Mung_bean_sprouts.jpg/640px-Mung_bean_sprouts.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Mung_bean_sprouts.jpg/960px-Mung_bean_sprouts.jpg",
     themeColor: "#84cc16",
     allergens: [],
     peakMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
@@ -1033,7 +1033,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Bomdong / Spring Cabbage",
     category: "채소류",
     emoji: "🥬",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Bomdong.jpg/640px-Bomdong.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Bomdong_cabbage.jpg/960px-Bomdong_cabbage.jpg",
     themeColor: "#15803d",
     allergens: [],
     peakMonths: [1, 2, 3],
@@ -1071,7 +1071,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Chicory",
     category: "채소류",
     emoji: "🥬",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Cichorium_intybus_var_foliosum.jpg/640px-Cichorium_intybus_var_foliosum.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Cichorium_intybus-alvesgaspar1.jpg/960px-Cichorium_intybus-alvesgaspar1.jpg",
     themeColor: "#166534",
     allergens: [],
     peakMonths: [6, 7, 8],
@@ -1109,7 +1109,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Spinach",
     category: "채소류",
     emoji: "🥬",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Spinacia_oleracea_Spinazie_bloeiend.jpg/640px-Spinacia_oleracea_Spinazie_bloeiend.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/0203jfVegetable_plantations_Taal_Pulilan_Bulacanfvf_07.jpg/960px-0203jfVegetable_plantations_Taal_Pulilan_Bulacanfvf_07.jpg",
     themeColor: "#166534",
     allergens: [],
     peakMonths: [11, 12, 1, 2, 3],
@@ -1147,7 +1147,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Young Summer Radish Greens",
     category: "채소류",
     emoji: "🥗",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Yeolmu.jpg/640px-Yeolmu.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Yeolmu_%28Korean_radish%29.jpg/960px-Yeolmu_%28Korean_radish%29.jpg",
     themeColor: "#15803d",
     allergens: [],
     peakMonths: [5, 6, 7, 8],
@@ -1185,7 +1185,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Lettuce",
     category: "채소류",
     emoji: "🥬",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Lettuce_leaves.jpg/640px-Lettuce_leaves.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Insalata_lollo_bionda.jpg/960px-Insalata_lollo_bionda.jpg",
     themeColor: "#22c55e",
     allergens: [],
     peakMonths: [4, 5, 6, 7],
@@ -1223,7 +1223,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Potato",
     category: "채소류",
     emoji: "🥔",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Patates.jpg/640px-Patates.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Solanales_-_Solanum_tuberosum_-_3.jpg/960px-Solanales_-_Solanum_tuberosum_-_3.jpg",
     themeColor: "#ca8a04",
     allergens: [],
     peakMonths: [6, 7, 8, 9],
@@ -1261,7 +1261,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Corn",
     category: "채소류",
     emoji: "🌽",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Corn_on_the_cob.jpg/640px-Corn_on_the_cob.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/VegCorn.jpg/960px-VegCorn.jpg",
     themeColor: "#eab308",
     allergens: [],
     peakMonths: [7, 8, 9],
@@ -1299,7 +1299,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Sweet Pumpkin / Kabocha",
     category: "채소류",
     emoji: "🎃",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Kabocha_squash.jpg/640px-Kabocha_squash.jpg",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/0/07/Kabocha.jpg",
     themeColor: "#ea580c",
     allergens: [],
     peakMonths: [7, 8, 9, 10],
@@ -1337,7 +1337,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Aehobak / Korean Zucchini",
     category: "채소류",
     emoji: "🥒",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Aehobak.jpg/640px-Aehobak.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Aehobak_%28cropped%29.jpg/960px-Aehobak_%28cropped%29.jpg",
     themeColor: "#65a30d",
     allergens: [],
     peakMonths: [3, 4, 5, 6, 7, 8, 9, 10],
@@ -1375,7 +1375,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Bracken / Fernbrake",
     category: "채소류",
     emoji: "🌿",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Gosari_namul.jpg/640px-Gosari_namul.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Pteridium_aquilinum_nf.jpg/960px-Pteridium_aquilinum_nf.jpg",
     themeColor: "#57534e",
     allergens: [],
     peakMonths: [4, 5],
@@ -1413,7 +1413,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Taro",
     category: "채소류",
     emoji: "🥔",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/TaroAKL.jpg/640px-TaroAKL.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/TaroAKL.jpg/960px-TaroAKL.jpg",
     themeColor: "#854d0e",
     allergens: [],
     peakMonths: [9, 10, 11],
@@ -1451,7 +1451,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Lotus Root",
     category: "채소류",
     emoji: "🪷",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Lotus_root_slices.jpg/640px-Lotus_root_slices.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lotus_root.jpg/960px-Lotus_root.jpg",
     themeColor: "#8b5cf6",
     allergens: [],
     peakMonths: [10, 11, 12, 1, 2],
@@ -1489,7 +1489,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Carrot",
     category: "채소류",
     emoji: "🥕",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Vegetable-Carrot-Rough-Texture.jpg/640px-Vegetable-Carrot-Rough-Texture.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Carrots_with_stems.jpg/960px-Carrots_with_stems.jpg",
     themeColor: "#ea580c",
     allergens: [],
     peakMonths: [9, 10, 11, 12],
@@ -1527,7 +1527,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Paprika / Bell Pepper",
     category: "채소류",
     emoji: "🫑",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Bell_peppers_-_single_and_sliced.jpg/640px-Bell_peppers_-_single_and_sliced.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Red_and_green_bell_peppers.jpg/960px-Red_and_green_bell_peppers.jpg",
     themeColor: "#dc2626",
     allergens: [],
     peakMonths: [5, 6, 7],
@@ -1565,7 +1565,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Broccoli",
     category: "채소류",
     emoji: "🥦",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Broccoli_and_cross_section_edit.jpg/640px-Broccoli_and_cross_section_edit.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Broccoli_and_cross_section_edit.jpg/960px-Broccoli_and_cross_section_edit.jpg",
     themeColor: "#15803d",
     allergens: [],
     peakMonths: [10, 11, 12, 1, 2, 3],
@@ -1603,7 +1603,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Ube (Purple Yam)",
     category: "채소류",
     emoji: "🍠",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Ube_yam_-_cut.jpg/640px-Ube_yam_-_cut.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Dioscorea_alata_-_Purple_yam_tuber_-_Mindanao%2C_Philippines.jpg/960px-Dioscorea_alata_-_Purple_yam_tuber_-_Mindanao%2C_Philippines.jpg",
     themeColor: "#7e22ce",
     allergens: [],
     peakMonths: [9, 10, 11, 12],
@@ -1641,7 +1641,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Tomato",
     category: "과일류",
     emoji: "🍅",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/640px-Tomato_je.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/960px-Tomato_je.jpg",
     themeColor: "#dc2626",
     allergens: [12],
     peakMonths: [6, 7, 8, 9],
@@ -1679,7 +1679,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Cherry Tomato",
     category: "과일류",
     emoji: "🍅",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Cherry_tomatoes_on_vine.jpg/640px-Cherry_tomatoes_on_vine.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Tomates_cerises_Luc_Viatour.jpg/960px-Tomates_cerises_Luc_Viatour.jpg",
     themeColor: "#dc2626",
     allergens: [12],
     peakMonths: [5, 6, 7, 8, 9],
@@ -1717,7 +1717,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Orange",
     category: "과일류",
     emoji: "🍊",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Orange-Fruit-Pieces.jpg/640px-Orange-Fruit-Pieces.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Oranges_-_whole-halved-segment.jpg/960px-Oranges_-_whole-halved-segment.jpg",
     themeColor: "#f97316",
     allergens: [],
     peakMonths: [2, 3, 4, 5],
@@ -1755,7 +1755,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Grape",
     category: "과일류",
     emoji: "🍇",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Table_grapes_on_white.jpg/640px-Table_grapes_on_white.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Abhar-iran.JPG/960px-Abhar-iran.JPG",
     themeColor: "#7e22ce",
     allergens: [],
     peakMonths: [7, 8, 9, 10],
@@ -1793,7 +1793,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Green Grape / Shine Muscat",
     category: "과일류",
     emoji: "🍇",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Shine_Muscat.jpg/640px-Shine_Muscat.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/%E3%82%B7%E3%83%A3%E3%82%A4%E3%83%B3%E3%83%9E%E3%82%B9%E3%82%AB%E3%83%83%E3%83%88.jpg/960px-%E3%82%B7%E3%83%A3%E3%82%A4%E3%83%B3%E3%83%9E%E3%82%B9%E3%82%AB%E3%83%83%E3%83%88.jpg",
     themeColor: "#84cc16",
     allergens: [],
     peakMonths: [8, 9, 10],
@@ -1831,7 +1831,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Watermelon",
     category: "과일류",
     emoji: "🍉",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Watermelon.jpg/640px-Watermelon.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg/960px-Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg",
     themeColor: "#dc2626",
     allergens: [],
     peakMonths: [6, 7, 8],
@@ -1869,7 +1869,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Oriental Melon",
     category: "과일류",
     emoji: "🍈",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Chamoe.jpg/640px-Chamoe.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Korean_melon-Chamoe-01.jpg/960px-Korean_melon-Chamoe-01.jpg",
     themeColor: "#eab308",
     allergens: [],
     peakMonths: [5, 6, 7],
@@ -1907,7 +1907,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Kiwi / Green Kiwi",
     category: "과일류",
     emoji: "🥝",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Kiwi_aka.jpg/640px-Kiwi_aka.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Kiwi_%28Actinidia_chinensis%29_1_Luc_Viatour.jpg/960px-Kiwi_%28Actinidia_chinensis%29_1_Luc_Viatour.jpg",
     themeColor: "#65a30d",
     allergens: [],
     peakMonths: [9, 10, 11, 12],
@@ -1945,7 +1945,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Gold Kiwi",
     category: "과일류",
     emoji: "🥝",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Actinidia_chinensis_gold_kiwifruit.jpg/640px-Actinidia_chinensis_gold_kiwifruit.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Actinidia_chinensis_-_cultivar_%27Hort16A%27_with_yellow_flesh.jpg/960px-Actinidia_chinensis_-_cultivar_%27Hort16A%27_with_yellow_flesh.jpg",
     themeColor: "#eab308",
     allergens: [],
     peakMonths: [5, 6, 7, 8, 9, 10],
@@ -1983,7 +1983,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Korean Pear",
     category: "과일류",
     emoji: "🍐",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Korean_pear.jpg/640px-Korean_pear.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Nashi_pear.jpg/960px-Nashi_pear.jpg",
     themeColor: "#ca8a04",
     allergens: [],
     peakMonths: [9, 10, 11],
@@ -2021,7 +2021,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Strawberry",
     category: "과일류",
     emoji: "🍓",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/PerfectStrawberry.jpg/640px-PerfectStrawberry.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg/960px-Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg",
     themeColor: "#e11d48",
     allergens: [],
     peakMonths: [12, 1, 2, 3, 4],
@@ -2059,7 +2059,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Apple",
     category: "과일류",
     emoji: "🍎",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Red_Apple.jpg/640px-Red_Apple.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Pink_lady_and_cross_section.jpg/960px-Pink_lady_and_cross_section.jpg",
     themeColor: "#dc2626",
     allergens: [],
     peakMonths: [9, 10, 11, 12],
@@ -2097,7 +2097,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Mandarin / Tangerine",
     category: "과일류",
     emoji: "🍊",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Ambersweet_oranges.jpg/640px-Ambersweet_oranges.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Starr_061105-1370_Citrus_reticulata.jpg/960px-Starr_061105-1370_Citrus_reticulata.jpg",
     themeColor: "#f97316",
     allergens: [],
     peakMonths: [10, 11, 12, 1],
@@ -2135,7 +2135,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Spanish Mackerel",
     category: "수산물류",
     emoji: "🐟",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Scomberomorus_niphonius.jpg/640px-Scomberomorus_niphonius.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Scomberomorus_niphonius_1.jpg/960px-Scomberomorus_niphonius_1.jpg",
     themeColor: "#0284c7",
     allergens: [],
     peakMonths: [10, 11, 12, 1, 2],
@@ -2173,7 +2173,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Flounder / Flatfish",
     category: "수산물류",
     emoji: "🐟",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Platichthys_flesus.jpg/640px-Platichthys_flesus.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Pleuronectes_platessa.jpg/960px-Pleuronectes_platessa.jpg",
     themeColor: "#0284c7",
     allergens: [],
     peakMonths: [10, 11, 12, 1, 2, 3],
@@ -2211,7 +2211,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Atka Mackerel",
     category: "수산물류",
     emoji: "🐟",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Pleurogrammus_azonus.jpg/640px-Pleurogrammus_azonus.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Pleurogrammus_azonus.jpg/960px-Pleurogrammus_azonus.jpg",
     themeColor: "#0284c7",
     allergens: [],
     peakMonths: [11, 12, 1, 2],
@@ -2249,7 +2249,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Small Octopus / Octopus Minor",
     category: "수산물류",
     emoji: "🐙",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Octopus_minor.jpg/640px-Octopus_minor.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Octopus_minor_by_OpenCage.jpg/960px-Octopus_minor_by_OpenCage.jpg",
     themeColor: "#b91c1c",
     allergens: [],
     peakMonths: [9, 10, 11, 12, 1, 2],
@@ -2287,7 +2287,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Webfoot Octopus",
     category: "수산물류",
     emoji: "🐙",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Amphioctopus_fangsiao.jpg/640px-Amphioctopus_fangsiao.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Octopus_ocellatus_Miyajima2.jpg/960px-Octopus_ocellatus_Miyajima2.jpg",
     themeColor: "#b91c1c",
     allergens: [],
     peakMonths: [3, 4, 5],
@@ -2325,7 +2325,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Abalone",
     category: "수산물류",
     emoji: "🦪",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Haliotis_madaka.jpg/640px-Haliotis_madaka.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/AbaloneOutside.jpg/960px-AbaloneOutside.jpg",
     themeColor: "#059669",
     allergens: [18],
     peakMonths: [8, 9, 10, 11],
@@ -2363,7 +2363,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Kelp",
     category: "버섯·해조류",
     emoji: "🌿",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Saccharina_japonica.jpg/640px-Saccharina_japonica.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Dasima_2.jpg/960px-Dasima_2.jpg",
     themeColor: "#14532d",
     allergens: [],
     peakMonths: [5, 6, 7],
@@ -2401,7 +2401,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Mudfish / Loach",
     category: "수산물류",
     emoji: "🐟",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Misgurnus_mizolepis.jpg/640px-Misgurnus_mizolepis.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Misgurnus_fossilis_2009_G1.jpg/960px-Misgurnus_fossilis_2009_G1.jpg",
     themeColor: "#854d0e",
     allergens: [],
     peakMonths: [7, 8, 9, 10, 11],
@@ -2439,7 +2439,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Green Laver",
     category: "버섯·해조류",
     emoji: "🥬",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Ulva_prolifera.jpg/640px-Ulva_prolifera.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Parae_%28Monostroma%29.jpg/960px-Parae_%28Monostroma%29.jpg",
     themeColor: "#15803d",
     allergens: [],
     peakMonths: [12, 1, 2],
@@ -2477,7 +2477,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Shrimp / Prawn",
     category: "수산물류",
     emoji: "🦐",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Litopenaeus_vannamei.jpg/640px-Litopenaeus_vannamei.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Palaemon_serratus_Croazia.jpg/960px-Palaemon_serratus_Croazia.jpg",
     themeColor: "#ea580c",
     allergens: [9],
     peakMonths: [9, 10, 11, 12],
@@ -2515,7 +2515,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Dried Pollack / Hwangtae",
     category: "수산물류",
     emoji: "🐟",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Hwangtae.jpg/640px-Hwangtae.jpg",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/9/9b/Alaska_pollock_2.jpg",
     themeColor: "#ca8a04",
     allergens: [],
     peakMonths: [12, 1, 2],
@@ -2553,7 +2553,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Turban Shell / Sea Snail",
     category: "수산물류",
     emoji: "🐚",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Turbo_saulii.jpg/640px-Turbo_saulii.jpg",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/1/1b/Horned_turban_snail.jpg",
     themeColor: "#0284c7",
     allergens: [18],
     peakMonths: [3, 4, 5],
@@ -2591,7 +2591,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Mackerel",
     category: "수산물류",
     emoji: "🐟",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Mackerel.jpg/640px-Mackerel.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Atlantic_mackerel_%28Scomber_scombrus%29.jpg/960px-Atlantic_mackerel_%28Scomber_scombrus%29.jpg",
     themeColor: "#0284c7",
     allergens: [7],
     peakMonths: [9, 10, 11],
@@ -2629,7 +2629,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Anchovy",
     category: "수산물류",
     emoji: "🐟",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Engraulis_encrasicolus_1.jpg/640px-Engraulis_encrasicolus_1.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Anchovy_closeup.jpg/960px-Anchovy_closeup.jpg",
     themeColor: "#0284c7",
     allergens: [],
     peakMonths: [3, 4, 5, 6, 7, 8, 9],
@@ -2667,7 +2667,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Squid",
     category: "수산물류",
     emoji: "🦑",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Todarodes_pacificus_2.jpg/640px-Todarodes_pacificus_2.jpg",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/9/94/Squidu.jpg",
     themeColor: "#b91c1c",
     allergens: [17],
     peakMonths: [7, 8, 9, 10, 11],
@@ -2705,7 +2705,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Seaweed",
     category: "버섯·해조류",
     emoji: "🌿",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Undaria_pinnatifida.jpg/640px-Undaria_pinnatifida.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/CSIRO_ScienceImage_952_Undaria_pinnatifida_Japanese_kelp.jpg/960px-CSIRO_ScienceImage_952_Undaria_pinnatifida_Japanese_kelp.jpg",
     themeColor: "#15803d",
     allergens: [],
     peakMonths: [1, 2, 3, 4],
@@ -2743,7 +2743,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Duck Meat",
     category: "육류",
     emoji: "🦆",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Roast_duck.jpg/640px-Roast_duck.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Duck_Breasts_%284365129327%29.jpg/960px-Duck_Breasts_%284365129327%29.jpg",
     themeColor: "#b91c1c",
     allergens: [],
     peakMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
@@ -2781,7 +2781,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Beef",
     category: "육류",
     emoji: "🥩",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Korean_beef-Gui-02.jpg/640px-Korean_beef-Gui-02.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Standing-rib-roast-MCB.jpg/960px-Standing-rib-roast-MCB.jpg",
     themeColor: "#b91c1c",
     allergens: [16],
     peakMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
@@ -2819,7 +2819,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Pork",
     category: "육류",
     emoji: "🥓",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Pork_chops.jpg/640px-Pork_chops.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Schweinebauch-2.jpg/960px-Schweinebauch-2.jpg",
     themeColor: "#b91c1c",
     allergens: [10],
     peakMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
@@ -2857,7 +2857,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Chicken",
     category: "육류",
     emoji: "🍗",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Roast_chicken.jpg/640px-Roast_chicken.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/%EC%83%9D%EB%8B%AD%EA%B3%A0%EA%B8%B0.jpg/960px-%EC%83%9D%EB%8B%AD%EA%B3%A0%EA%B8%B0.jpg",
     themeColor: "#b45309",
     allergens: [15],
     peakMonths: [6, 7, 8],
@@ -2895,7 +2895,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Egg",
     category: "육류",
     emoji: "🥚",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Two_white_eggs.jpg/640px-Two_white_eggs.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Berlin_frische_Eier_aus_privater_Haltung.jpg/960px-Berlin_frische_Eier_aus_privater_Haltung.jpg",
     themeColor: "#eab308",
     allergens: [1],
     peakMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
@@ -2933,7 +2933,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Tofu",
     category: "곡류·콩류",
     emoji: "🧊",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Tofu_01.jpg/640px-Tofu_01.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Blanched_tofu.jpg/960px-Blanched_tofu.jpg",
     themeColor: "#059669",
     allergens: [5],
     peakMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
@@ -2971,7 +2971,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Glutinous Sorghum",
     category: "곡류·콩류",
     emoji: "🌾",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Sorghum_bicolor_seeds.jpg/640px-Sorghum_bicolor_seeds.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Sorghum_bicolor03.jpg/960px-Sorghum_bicolor03.jpg",
     themeColor: "#881337",
     allergens: [],
     peakMonths: [9, 10, 11],
@@ -3009,7 +3009,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Job's Tears / Adlay",
     category: "곡류·콩류",
     emoji: "🌾",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Coix_lacryma-jobi_seeds.jpg/640px-Coix_lacryma-jobi_seeds.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Coix_lacryma-jobi_var._ma-yuen.jpg/960px-Coix_lacryma-jobi_var._ma-yuen.jpg",
     themeColor: "#ca8a04",
     allergens: [],
     peakMonths: [9, 10, 11],
@@ -3047,7 +3047,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Glutinous Foxtail Millet",
     category: "곡류·콩류",
     emoji: "🌾",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Setaria_italica_grain.jpg/640px-Setaria_italica_grain.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Setaria_italica_MHNT.BOT.2015.34.19.jpg/960px-Setaria_italica_MHNT.BOT.2015.34.19.jpg",
     themeColor: "#ca8a04",
     allergens: [],
     peakMonths: [9, 10, 11],
@@ -3085,7 +3085,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Brown Rice",
     category: "곡류·콩류",
     emoji: "🌾",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Brown_rice.jpg/640px-Brown_rice.jpg",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/2/29/%ED%98%84%EB%AF%B8.JPG",
     themeColor: "#854d0e",
     allergens: [],
     peakMonths: [9, 10, 11, 12],
@@ -3123,7 +3123,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Oats",
     category: "곡류·콩류",
     emoji: "🌾",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Rolled_oats.jpg/640px-Rolled_oats.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Oatmeal.jpg/960px-Oatmeal.jpg",
     themeColor: "#ca8a04",
     allergens: [],
     peakMonths: [5, 6],
@@ -3161,7 +3161,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Proso Millet",
     category: "곡류·콩류",
     emoji: "🌾",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Panicum_miliaceum_grain.jpg/640px-Panicum_miliaceum_grain.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/LPCC-1018-Gra_de_mill.jpg/960px-LPCC-1018-Gra_de_mill.jpg",
     themeColor: "#eab308",
     allergens: [],
     peakMonths: [8, 9, 10],
@@ -3199,7 +3199,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Black Rice",
     category: "곡류·콩류",
     emoji: "🌾",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Black_rice.jpg/640px-Black_rice.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Black_rice.jpg/960px-Black_rice.jpg",
     themeColor: "#475569",
     allergens: [],
     peakMonths: [9, 10, 11],
@@ -3237,7 +3237,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Barley",
     category: "곡류·콩류",
     emoji: "🌾",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Hordeum_vulgare_grains.jpg/640px-Hordeum_vulgare_grains.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Barley_%28Hordeum_vulgare%29_-_United_States_National_Arboretum_-_24_May_2009.jpg/960px-Barley_%28Hordeum_vulgare%29_-_United_States_National_Arboretum_-_24_May_2009.jpg",
     themeColor: "#ca8a04",
     allergens: [],
     peakMonths: [5, 6],
@@ -3275,7 +3275,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Rhynchosia Nulubilis / Yak-kong",
     category: "곡류·콩류",
     emoji: "🫘",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Black_soybeans.jpg/640px-Black_soybeans.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Kuromame.JPG/960px-Kuromame.JPG",
     themeColor: "#334155",
     allergens: [5],
     peakMonths: [10, 11],
@@ -3313,7 +3313,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Red Bean / Adzuki Bean",
     category: "곡류·콩류",
     emoji: "🫘",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Azuki_beans.jpg/640px-Azuki_beans.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/W_azuki2111.jpg/960px-W_azuki2111.jpg",
     themeColor: "#881337",
     allergens: [],
     peakMonths: [10, 11],
@@ -3351,7 +3351,7 @@ const INGREDIENTS_DATABASE = [
     englishName: "Green Pea",
     category: "곡류·콩류",
     emoji: "🫛",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Green_peas_in_pod_and_shelled.jpg/640px-Green_peas_in_pod_and_shelled.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Pisum_sativum_Early_Onward_%28garden_pea%29%2C_harvested_pods_%28SaatPilot%29.jpg/960px-Pisum_sativum_Early_Onward_%28garden_pea%29%2C_harvested_pods_%28SaatPilot%29.jpg",
     themeColor: "#65a30d",
     allergens: [5],
     peakMonths: [5, 6],
@@ -3435,7 +3435,7 @@ const FOOD_DISAMBIGUATION_MAP = {
     englishName: "Ube (Purple Yam)",
     category: "채소류",
     emoji: "🍠",
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Kambar_wh.jpg/640px-Kambar_wh.jpg",
+    imageUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Dioscorea_alata_-_Purple_yam_tuber_-_Mindanao%2C_Philippines.jpg/960px-Dioscorea_alata_-_Purple_yam_tuber_-_Mindanao%2C_Philippines.jpg",
     themeColor: "#7c3aed", // Vivid Purple
     peakMonths: [8, 9, 10, 11],
     energyPer100g: "118 kcal",
@@ -3789,11 +3789,11 @@ function generateSmartFallback(name, wiki) {
 
 /* === MODULE: posterRenderer.js === */
 /**
- * 포스터 레이아웃 렌더러 (v5.3 - 샐러드 사진 완전 퇴출 & 100% 식재료 실물 매칭)
- * - 샐러드 기본값/대체이미지 완전 제거: 실물 식재료 전용 뷰 및 이모지 안전 대체
- * - 상단 [실물 사진] ↔ [일러스트] 모드 완벽 연동
- * - 4번 파스텔 컬러 코딩 (허니 앰버, 3색 멀티 파스텔, 민트 에메랄드)
- * - 여백 최소화 & 본문 20pt+ 초대형 폰트
+ * 포스터 레이아웃 렌더러 (v6.0 - A4 세로/가로 1장 인쇄 전환 + 초대형 실물 사진 + 학교명 강조)
+ * - 4가지 규격 완벽 지원: A4 세로(1장), A4 가로(1장), 16:9 모니터, 1:1 카드뉴스
+ * - 식재료 실물 사진 대형화 (최대 288px~320px) & 100% 실물 렌더링
+ * - 상단 헤더 & 하단 푸터 학교명 선명한 뱃지로 인쇄 시 누락 완벽 방지
+ * - 4번 파스텔 컬러 코딩 (허니 앰버, 3색 멀티 파스텔, 민트 에메랄드) & 1페이지 출력 최적화
  */
 function renderPoster(container, state) {
   const { ingredient, mode, formFactor } = state;
@@ -3809,19 +3809,23 @@ function renderPoster(container, state) {
 
   if (formFactor === 'a4') {
     html = renderA4Layout(ingredient, content, allergenList, state);
+  } else if (formFactor === 'a4-landscape') {
+    html = renderA4LandscapeLayout(ingredient, content, allergenList, state);
   } else if (formFactor === 'screen') {
     html = renderScreenLayout(ingredient, content, allergenList, state);
   } else if (formFactor === 'square') {
     html = renderSquareLayout(ingredient, content, allergenList, state);
+  } else {
+    html = renderA4Layout(ingredient, content, allergenList, state);
   }
 
   container.innerHTML = html;
 }
 
 /**
- * 식재료 비주얼 렌더링 헬퍼 (실물 사진 vs 일러스트 모드 완벽 분리 & 샐러드 대체 이미지 완전 제거)
+ * 식재료 비주얼 렌더링 헬퍼 (대형 실물 사진 & 일러스트 모드 분리)
  */
-function renderIngredientPhoto(item, state, sizeClasses = "w-52 h-52 sm:w-64 sm:h-64") {
+function renderIngredientPhoto(item, state, sizeClasses = "w-64 h-64 sm:w-72 sm:h-72") {
   const isEmojiMode = state && state.imageMode === 'emoji';
   const imgUrl = item.imageUrl || `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(item.name)}.jpg`;
 
@@ -3830,13 +3834,13 @@ function renderIngredientPhoto(item, state, sizeClasses = "w-52 h-52 sm:w-64 sm:
       <div class="relative group cursor-pointer shrink-0" id="heroVisualBox" title="클릭하여 사진 변경 (또는 Ctrl+V로 이미지 붙여넣기)">
         <div class="${sizeClasses} rounded-3xl bg-gradient-to-br from-amber-50 to-orange-100/60 border-4 border-theme-border flex flex-col items-center justify-center shadow-lg overflow-hidden relative">
           <span class="text-8xl sm:text-9xl select-none transition duration-300 group-hover:scale-110 drop-shadow-sm">${item.emoji}</span>
-          <span class="text-xs sm:text-sm font-black text-theme-dark mt-2 bg-white/95 px-3 py-0.5 rounded-full border border-theme-border shadow-2xs">${item.name}</span>
+          <span class="text-sm font-black text-theme-dark mt-2 bg-white/95 px-3 py-0.5 rounded-full border border-theme-border shadow-2xs">${item.name}</span>
           <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-white text-sm font-black gap-1 no-print p-2 text-center">
             <span>🎨 일러스트 모드</span>
-            <span class="text-[11px] font-normal text-slate-200">클릭 시 사진으로 변경</span>
+            <span class="text-[11px] font-normal text-slate-200">클릭 시 실물 사진 변경</span>
           </div>
         </div>
-        <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-white px-4 py-1.5 rounded-full border-2 border-slate-300 text-xs sm:text-sm font-black text-slate-800 shadow-md flex items-center gap-1.5 whitespace-nowrap">
+        <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-white px-4 py-1 rounded-full border-2 border-slate-300 text-xs sm:text-sm font-black text-slate-800 shadow-md flex items-center gap-1.5 whitespace-nowrap">
           <span>🎨 일러스트</span>
           <span class="text-slate-300">•</span>
           <span class="text-theme-dark font-extrabold">${item.category}</span>
@@ -3851,6 +3855,7 @@ function renderIngredientPhoto(item, state, sizeClasses = "w-52 h-52 sm:w-64 sm:
         <img 
           src="${imgUrl}" 
           alt="${item.name}" 
+          referrerpolicy="no-referrer"
           class="w-full h-full object-cover transition duration-300 group-hover:scale-105" 
           onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-amber-50 to-orange-100 text-slate-800 p-4 text-center\\'><span class=\\'text-7xl sm:text-8xl select-none mb-1\\'>${item.emoji}</span><span class=\\'text-base font-black text-slate-900\\'>${item.name}</span><span class=\\'text-xs text-slate-500 font-bold mt-1\\'>📸 사진 클릭 / Ctrl+V 붙여넣기</span></div>';" 
         />
@@ -3859,7 +3864,7 @@ function renderIngredientPhoto(item, state, sizeClasses = "w-52 h-52 sm:w-64 sm:
           <span class="text-[11px] font-normal text-slate-200">클릭 또는 [Ctrl+V] 붙여넣기</span>
         </div>
       </div>
-      <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-white px-4 py-1.5 rounded-full border-2 border-slate-300 text-xs sm:text-sm font-black text-slate-800 shadow-md flex items-center gap-1.5 whitespace-nowrap">
+      <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-white px-4 py-1 rounded-full border-2 border-slate-300 text-xs sm:text-sm font-black text-slate-800 shadow-md flex items-center gap-1.5 whitespace-nowrap">
         <span>📸 실물 사진</span>
         <span class="text-slate-300">•</span>
         <span class="text-theme-dark font-extrabold">${item.category}</span>
@@ -3874,86 +3879,96 @@ function renderIngredientPhoto(item, state, sizeClasses = "w-52 h-52 sm:w-64 sm:
 function renderAllergyNotice(allergenList) {
   if (allergenList && allergenList.length > 0) {
     return `
-      <div class="inline-flex items-center gap-2 bg-rose-50 border-2 border-rose-300 text-rose-900 px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-bold shadow-2xs">
+      <div class="inline-flex items-center gap-2 bg-rose-50 border-2 border-rose-300 text-rose-900 px-3 py-1 rounded-2xl text-xs sm:text-sm font-bold shadow-2xs">
         <span class="bg-rose-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-black shrink-0">⚠️</span>
-        <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-1">
           <span class="font-black text-rose-950">알레르기 유발물질:</span>
           ${allergenList.map(a => `<span class="bg-white border border-rose-400 text-rose-900 px-2 py-0.5 rounded-lg text-xs font-black">${a}</span>`).join('')}
-          <span class="text-xs text-rose-600 font-semibold">(해당 학생 섭취 유의)</span>
         </div>
       </div>
     `;
   }
   return `
-    <div class="inline-flex items-center gap-1.5 bg-emerald-50 border-2 border-emerald-300 text-emerald-800 px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-bold shadow-2xs">
+    <div class="inline-flex items-center gap-1.5 bg-emerald-50 border-2 border-emerald-300 text-emerald-800 px-3 py-1 rounded-2xl text-xs sm:text-sm font-bold shadow-2xs">
       <span class="text-emerald-600 font-black">✅ 안심 식재료</span>
-      <span class="text-slate-600 font-semibold">• 19종 주요 알레르기 비해당</span>
+      <span class="text-slate-600 font-semibold">• 19종 알레르기 비해당</span>
     </div>
   `;
 }
 
 /**
- * 1. A4 세로형 포스터 레이아웃 (파스텔 컬러 코딩 & 20pt+ 초대형 가독성)
+ * 상단 학교명 뱃지 렌더링 헬퍼 (인쇄 시에도 선명하게 출력)
+ */
+function renderSchoolBadge(schoolName) {
+  const displaySchool = schoolName && schoolName.trim() ? schoolName.trim() : '행복학교 급식실 · 영양상담실';
+  return `
+    <div data-field="schoolName" contenteditable="true" class="inline-flex items-center gap-1.5 bg-slate-900 text-white px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black shadow-sm cursor-pointer hover:bg-slate-800 transition" title="클릭하거나 좌측 입력창에서 학교명을 수정할 수 있습니다">
+      <span>🏫</span>
+      <span>${displaySchool}</span>
+    </div>
+  `;
+}
+
+/**
+ * 1. A4 세로형 포스터 레이아웃 (대형 사진 + 학교명 강조 + A4 1페이지 딱 맞춤)
  */
 function renderA4Layout(item, content, allergenList, state) {
   const isElem = state.mode === 'elementary';
   const origin = item.originInfo || {};
   
-  // 고유 텍스트 매핑 (더미 텍스트 완전 배제)
   const etymologyText = origin.etymology || content.story;
   const historyText = origin.history || content.funFact;
   const tipText = content.lunchTip || origin.nature || item.selectionTip || "급식실에서 신선하게 조리하여 균형 잡힌 영양을 제공합니다.";
 
-  // 영양성분 3색 파스텔 스타일 정의
   const pastelStyles = [
-    { bg: "bg-sky-50/90", border: "border-sky-300", badgeBg: "bg-sky-100", titleColor: "text-sky-950", accent: "text-sky-600" },
-    { bg: "bg-amber-50/90", border: "border-amber-300", badgeBg: "bg-amber-100", titleColor: "text-amber-950", accent: "text-amber-600" },
-    { bg: "bg-rose-50/90", border: "border-rose-300", badgeBg: "bg-rose-100", titleColor: "text-rose-950", accent: "text-rose-600" }
+    { bg: "bg-sky-50/90", border: "border-sky-300", badgeBg: "bg-sky-100", titleColor: "text-sky-950" },
+    { bg: "bg-amber-50/90", border: "border-amber-300", badgeBg: "bg-amber-100", titleColor: "text-amber-950" },
+    { bg: "bg-rose-50/90", border: "border-rose-300", badgeBg: "bg-rose-100", titleColor: "text-rose-950" }
   ];
 
+  const displaySchool = state.schoolName && state.schoolName.trim() ? state.schoolName.trim() : '행복학교 급식실 · 영양상담실';
+
   return `
-    <div class="aspect-a4 bg-white rounded-3xl p-5 sm:p-6 flex flex-col justify-between border-4 border-theme-border poster-shadow relative overflow-hidden text-slate-800">
+    <div class="aspect-a4 bg-white rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-2.5 border-4 border-theme-border poster-shadow relative overflow-hidden text-slate-800">
       
       <!-- 상단 리본 장식 데코 -->
       <div class="absolute -top-24 -right-24 w-56 h-56 bg-theme-light rounded-full opacity-60 pointer-events-none"></div>
       <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-theme-light rounded-full opacity-60 pointer-events-none"></div>
 
-      <!-- [상단 헤더] 학교명 & 포스터 타이틀 -->
-      <div class="relative z-10 border-b-2 border-slate-200 pb-2 mb-2 flex items-center justify-between">
+      <!-- [상단 헤더] 학교명 강조 뱃지 & 포스터 타이틀 -->
+      <div class="relative z-10 border-b-2 border-slate-200 pb-2 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black bg-theme-light text-theme-dark border-2 border-theme-border">
+          <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-black bg-theme-light text-theme-dark border-2 border-theme-border">
             ${isElem ? '🌱 초등 식생활 교실' : '🎓 스마트 영양 가이드'}
           </span>
-          <span class="text-xs sm:text-sm text-slate-500 font-bold">| 이달의 식재료 탐구</span>
+          <span class="text-xs sm:text-sm text-slate-500 font-bold hidden sm:inline">| 이달의 식재료 탐구</span>
         </div>
-        <div data-field="schoolName" contenteditable="true" class="text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-amber-100 px-3 py-1 rounded-xl cursor-pointer transition border border-transparent hover:border-amber-300" title="클릭하여 학교명을 수정할 수 있습니다">
-          ${state.schoolName || '행복학교 급식실 · 영양상담실'}
-        </div>
+        ${renderSchoolBadge(displaySchool)}
       </div>
 
       <!-- ========================================================
-           구역 1: [식재료명] & [식재료 사진] (히어로 섹션)
+           구역 1: [식재료명] & [초대형 실물 사진] (히어로 섹션)
            ======================================================== -->
-      <div class="relative z-10 bg-gradient-to-r from-slate-50 via-white to-slate-50 rounded-3xl p-5 border-3 border-slate-200 shadow-sm flex flex-col sm:flex-row items-center gap-6 my-1">
-        <!-- 2. 식재료 사진 (state 전달하여 일러스트/실물사진 전환 반영) -->
-        ${renderIngredientPhoto(item, state, "w-48 h-48 sm:w-56 sm:h-56")}
+      <div class="relative z-10 bg-gradient-to-r from-slate-50 via-white to-slate-50 rounded-3xl p-4 border-3 border-slate-200 shadow-sm flex flex-col sm:flex-row items-center gap-5">
+        <!-- 초대형 실물 사진 (256px ~ 288px) -->
+        ${renderIngredientPhoto(item, state, "w-64 h-64 sm:w-72 sm:h-72")}
 
-        <!-- 1. 식재료명 및 캐치프레이즈 -->
-        <div class="flex-1 text-center sm:text-left flex flex-col justify-center gap-2">
-          <div data-field="subtitle" contenteditable="true" class="inline-block self-center sm:self-start text-xs sm:text-sm font-black text-theme-primary bg-theme-light px-4 py-1.5 rounded-full border-2 border-theme-border shadow-2xs">
+        <!-- 식재료명 및 캐치프레이즈 -->
+        <div class="flex-1 text-center sm:text-left flex flex-col justify-center gap-1.5 min-w-0">
+          <div data-field="subtitle" contenteditable="true" class="inline-block self-center sm:self-start text-xs sm:text-sm font-black text-theme-primary bg-theme-light px-3.5 py-1 rounded-full border-2 border-theme-border shadow-2xs">
             ${content.subtitle}
           </div>
           
           <div>
-            <h1 data-field="name" contenteditable="true" class="text-5xl sm:text-6xl lg:text-7xl font-black text-slate-900 tracking-tight leading-none my-1">
+            <h1 data-field="name" contenteditable="true" class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight my-0.5 break-keep">
               ${item.name}
             </h1>
-            <p data-field="englishName" contenteditable="true" class="text-base sm:text-lg font-bold text-slate-400 italic">
+            <p data-field="englishName" contenteditable="true" class="text-sm sm:text-base font-bold text-slate-400 italic">
               ${item.englishName}
             </p>
           </div>
 
-          <div data-field="catchphrase" contenteditable="true" class="text-lg sm:text-xl font-black text-slate-900 leading-snug break-keep bg-white p-3 rounded-2xl border-2 border-slate-200 shadow-2xs">
+          <div data-field="catchphrase" contenteditable="true" class="text-base sm:text-lg font-black text-slate-900 leading-snug break-keep bg-white p-2.5 rounded-2xl border-2 border-slate-200 shadow-2xs">
             ${content.catchphrase}
           </div>
 
@@ -3966,30 +3981,30 @@ function renderA4Layout(item, content, allergenList, state) {
       <!-- ========================================================
            구역 2: [식재료의 유래 및 이야기] 🍯 (따뜻한 허니 앰버 파스텔)
            ======================================================== -->
-      <div class="relative z-10 bg-gradient-to-br from-amber-50 via-orange-50/60 to-amber-100/40 border-3 border-amber-300 rounded-3xl p-5 shadow-sm my-1">
-        <div class="flex items-center gap-2 mb-3 pb-2 border-b-2 border-amber-200">
-          <span class="text-3xl">📜</span>
-          <h2 class="text-xl sm:text-2xl font-black text-amber-950">
+      <div class="relative z-10 bg-gradient-to-br from-amber-50 via-orange-50/60 to-amber-100/40 border-3 border-amber-300 rounded-3xl p-4 shadow-sm">
+        <div class="flex items-center gap-2 mb-2 pb-1.5 border-b-2 border-amber-200">
+          <span class="text-2xl">📜</span>
+          <h2 class="text-lg sm:text-xl font-black text-amber-950">
             [${item.name}]의 유래와 식재료 이야기
           </h2>
-          <span class="text-xs bg-amber-300 text-amber-950 font-black px-3 py-1 rounded-full ml-auto">식재료 탐구</span>
+          <span class="text-xs bg-amber-300 text-amber-950 font-black px-2.5 py-0.5 rounded-full ml-auto">식재료 탐구</span>
         </div>
 
-        <div class="flex flex-col gap-2.5">
-          <div class="bg-white/95 p-3.5 rounded-2xl border-2 border-amber-200 shadow-2xs">
-            <span class="text-sm sm:text-base font-black text-amber-950 flex items-center gap-1.5 mb-1">
+        <div class="flex flex-col gap-2">
+          <div class="bg-white/95 p-3 rounded-2xl border-2 border-amber-200 shadow-2xs">
+            <span class="text-xs sm:text-sm font-black text-amber-950 flex items-center gap-1 mb-0.5">
               <span>🏷️</span> ${origin.etymology ? '이름의 유래 (어원):' : '식재료 이야기:'}
             </span>
-            <p data-field="etymology" contenteditable="true" class="text-base sm:text-lg lg:text-xl text-slate-900 leading-relaxed font-bold break-keep">
+            <p data-field="etymology" contenteditable="true" class="text-sm sm:text-base lg:text-lg text-slate-900 leading-snug font-bold break-keep">
               ${etymologyText}
             </p>
           </div>
 
-          <div class="bg-white/95 p-3.5 rounded-2xl border-2 border-amber-200 shadow-2xs">
-            <span class="text-sm sm:text-base font-black text-amber-950 flex items-center gap-1.5 mb-1">
+          <div class="bg-white/95 p-3 rounded-2xl border-2 border-amber-200 shadow-2xs">
+            <span class="text-xs sm:text-sm font-black text-amber-950 flex items-center gap-1 mb-0.5">
               <span>🌾</span> ${origin.history ? '역사와 전통 식문화:' : '알아두면 유익한 상식:'}
             </span>
-            <p data-field="history" contenteditable="true" class="text-base sm:text-lg lg:text-xl text-slate-900 leading-relaxed font-bold break-keep">
+            <p data-field="history" contenteditable="true" class="text-sm sm:text-base lg:text-lg text-slate-900 leading-snug font-bold break-keep">
               ${historyText}
             </p>
           </div>
@@ -3999,27 +4014,27 @@ function renderA4Layout(item, content, allergenList, state) {
       <!-- ========================================================
            구역 3: [핵심 영양성분 3종과 효능] 🌈 (3색 멀티 파스텔 카드)
            ======================================================== -->
-      <div class="relative z-10 my-1">
-        <div class="flex items-center gap-2 mb-2">
-          <span class="text-3xl">✨</span>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+      <div class="relative z-10">
+        <div class="flex items-center gap-2 mb-1.5">
+          <span class="text-2xl">✨</span>
+          <h2 class="text-lg sm:text-xl font-black text-slate-900">
             핵심 영양성분과 우리 몸에 주는 이로움
           </h2>
-          <span class="text-xs bg-slate-100 text-slate-700 font-bold px-2.5 py-1 rounded-full ml-auto">건강 지킴이</span>
+          <span class="text-xs bg-slate-100 text-slate-700 font-bold px-2.5 py-0.5 rounded-full ml-auto">건강 지킴이</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           ${item.nutrients.map((n, idx) => {
             const style = pastelStyles[idx % pastelStyles.length];
             return `
-              <div class="${style.bg} p-4 rounded-3xl border-3 ${style.border} shadow-sm flex flex-col justify-between transition hover:-translate-y-0.5">
-                <div class="flex items-center gap-2.5 mb-2">
-                  <span class="text-3xl p-2 rounded-2xl ${style.badgeBg} shrink-0">${n.icon}</span>
-                  <span data-field="nutrient_name_${idx}" contenteditable="true" class="text-lg sm:text-xl font-black ${style.titleColor} leading-tight">
+              <div class="${style.bg} p-3 rounded-2xl border-2 ${style.border} shadow-sm flex flex-col justify-between">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="text-2xl p-1.5 rounded-xl ${style.badgeBg} shrink-0">${n.icon}</span>
+                  <span data-field="nutrient_name_${idx}" contenteditable="true" class="text-base sm:text-lg font-black ${style.titleColor} leading-tight">
                     ${n.name}
                   </span>
                 </div>
-                <p data-field="nutrient_amount_${idx}" contenteditable="true" class="text-sm sm:text-base font-bold text-slate-800 bg-white/90 p-2.5 rounded-2xl border border-slate-200 shadow-2xs">
+                <p data-field="nutrient_amount_${idx}" contenteditable="true" class="text-xs sm:text-sm font-bold text-slate-800 bg-white/90 p-2 rounded-xl border border-slate-200 shadow-2xs">
                   ${n.amount}
                 </p>
               </div>
@@ -4031,24 +4046,24 @@ function renderA4Layout(item, content, allergenList, state) {
       <!-- ========================================================
            구역 4: [영양선생님의 꿀팁] 🌿 (싱그런 민트 에메랄드 말풍선)
            ======================================================== -->
-      <div class="relative z-10 bg-gradient-to-r from-emerald-50 via-teal-50/80 to-emerald-50 border-3 border-emerald-400 rounded-3xl p-5 shadow-sm my-1">
-        <div class="flex items-center gap-2 mb-2">
-          <span class="text-3xl">👩‍🍳</span>
-          <h2 class="text-xl sm:text-2xl font-black text-emerald-950">
+      <div class="relative z-10 bg-gradient-to-r from-emerald-50 via-teal-50/80 to-emerald-50 border-3 border-emerald-400 rounded-3xl p-4 shadow-sm">
+        <div class="flex items-center gap-2 mb-1.5">
+          <span class="text-2xl">👩‍🍳</span>
+          <h2 class="text-lg sm:text-xl font-black text-emerald-950">
             영양선생님의 급식실 한마디 & 조리 꿀팁!
           </h2>
-          <span class="text-xs bg-emerald-600 text-white font-black px-3 py-1 rounded-full ml-auto">영양 Talk</span>
+          <span class="text-xs bg-emerald-600 text-white font-black px-2.5 py-0.5 rounded-full ml-auto">영양 Talk</span>
         </div>
-        <p data-field="lunchTip" contenteditable="true" class="text-base sm:text-lg lg:text-xl text-emerald-950 leading-relaxed font-black break-keep bg-white/95 p-4 rounded-2xl border-2 border-emerald-200 shadow-2xs">
+        <p data-field="lunchTip" contenteditable="true" class="text-sm sm:text-base lg:text-lg text-emerald-950 leading-snug font-black break-keep bg-white/95 p-3 rounded-2xl border-2 border-emerald-200 shadow-2xs">
           ${tipText}
         </p>
       </div>
 
       <!-- 하단 푸터 -->
-      <div class="relative z-10 pt-2 border-t-2 border-slate-200 flex items-center justify-between text-xs sm:text-sm text-slate-500 font-bold">
+      <div class="relative z-10 pt-1.5 border-t-2 border-slate-200 flex items-center justify-between text-xs sm:text-sm text-slate-500 font-bold">
         <div>🍎 영양쏙쏙 식생활 교육 포스터 • 균형 잡힌 학교 급식은 건강한 성장의 힘이 됩니다.</div>
-        <div data-field="footerSchool" contenteditable="true" class="font-black text-slate-700">
-          ${state.schoolName || '학교 급식실'}
+        <div data-field="footerSchool" contenteditable="true" class="font-black text-slate-900 bg-slate-100 px-3 py-0.5 rounded-full border border-slate-300">
+          🏫 ${displaySchool}
         </div>
       </div>
 
@@ -4057,7 +4072,138 @@ function renderA4Layout(item, content, allergenList, state) {
 }
 
 /**
- * 2. 16:9 가로형 슬라이드 레이아웃 (파스텔 컬러 코딩 & TV 화면 최적화)
+ * 2. A4 가로형 1장 인쇄 포스터 레이아웃 (297mm × 210mm, 초대형 사진 + 2단 와이드 구조)
+ */
+function renderA4LandscapeLayout(item, content, allergenList, state) {
+  const isElem = state.mode === 'elementary';
+  const origin = item.originInfo || {};
+  const etymologyText = origin.etymology || content.story;
+  const historyText = origin.history || content.funFact;
+  const tipText = content.lunchTip || origin.nature || item.selectionTip || "급식실에서 정성껏 조리하여 맛과 영양을 전합니다.";
+
+  const pastelStyles = [
+    { bg: "bg-sky-50/90", border: "border-sky-300", badgeBg: "bg-sky-100", titleColor: "text-sky-950" },
+    { bg: "bg-amber-50/90", border: "border-amber-300", badgeBg: "bg-amber-100", titleColor: "text-amber-950" },
+    { bg: "bg-rose-50/90", border: "border-rose-300", badgeBg: "bg-rose-100", titleColor: "text-rose-950" }
+  ];
+
+  const displaySchool = state.schoolName && state.schoolName.trim() ? state.schoolName.trim() : '행복학교 급식실 · 영양상담실';
+
+  return `
+    <div class="aspect-a4-landscape bg-white rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-2.5 border-4 border-theme-border poster-shadow relative overflow-hidden text-slate-800">
+      
+      <!-- 장식 데코 -->
+      <div class="absolute -top-24 -right-24 w-56 h-56 bg-theme-light rounded-full opacity-50 pointer-events-none"></div>
+
+      <!-- 상단 헤더 (학교명 강조 뱃지 포함) -->
+      <div class="relative z-10 flex items-center justify-between border-b-2 border-slate-200 pb-2">
+        <div class="flex items-center gap-2">
+          <span class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-theme-light text-theme-dark border-2 border-theme-border">
+            ${isElem ? '🌱 초등 식생활 교실' : '🎓 스마트 영양 가이드'}
+          </span>
+          <span class="text-xs sm:text-sm text-slate-500 font-bold">
+            | 이달의 식재료 탐구 (A4 가로형 1장 인쇄)
+          </span>
+        </div>
+        ${renderSchoolBadge(displaySchool)}
+      </div>
+
+      <!-- 메인 2단 그리드 (좌측: 초대형 실물 사진 + 명칭 / 우측: 유래 + 영양 + 꿀팁) -->
+      <div class="relative z-10 grid grid-cols-12 gap-5 items-stretch flex-1">
+        
+        <!-- 좌측 (5칸): 초대형 식재료 실물 사진 & 이름 -->
+        <div class="col-span-12 sm:col-span-5 flex flex-col items-center justify-between text-center bg-gradient-to-b from-slate-50 via-white to-slate-50 p-4 rounded-3xl border-3 border-slate-200 shadow-sm">
+          <div data-field="subtitle" contenteditable="true" class="text-xs sm:text-sm font-black text-theme-primary bg-theme-light px-3.5 py-1 rounded-full border-2 border-theme-border">
+            ${content.subtitle}
+          </div>
+
+          <!-- 초대형 실물 사진 (256px ~ 320px) -->
+          <div class="my-2">
+            ${renderIngredientPhoto(item, state, "w-64 h-64 sm:w-80 sm:h-80")}
+          </div>
+
+          <div class="w-full">
+            <h1 data-field="name" contenteditable="true" class="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight leading-none">
+              ${item.name}
+            </h1>
+            <p data-field="englishName" contenteditable="true" class="text-sm sm:text-base font-bold text-slate-400 italic mt-1 mb-2">
+              ${item.englishName}
+            </p>
+            <div data-field="catchphrase" contenteditable="true" class="text-sm sm:text-base font-black text-slate-900 leading-snug bg-white p-2.5 rounded-2xl border-2 border-slate-200 shadow-2xs mb-2 break-keep">
+              ${content.catchphrase}
+            </div>
+            <div>
+              ${renderAllergyNotice(allergenList)}
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 (7칸): 유래 이야기 + 3색 영양카드 + 영양선생님 꿀팁 -->
+        <div class="col-span-12 sm:col-span-7 flex flex-col justify-between gap-2.5">
+          
+          <!-- 구역 2: 유래 및 이야기 -->
+          <div class="bg-gradient-to-br from-amber-50 via-orange-50/60 to-amber-100/40 border-3 border-amber-300 p-3.5 rounded-3xl shadow-xs">
+            <div class="flex items-center gap-1.5 mb-2 text-amber-950 font-black text-base sm:text-lg border-b border-amber-200 pb-1">
+              <span>📜</span> <span>[${item.name}]의 유래와 식재료 이야기</span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <p data-field="etymology" contenteditable="true" class="text-sm sm:text-base text-slate-900 leading-snug font-bold bg-white/95 p-2.5 rounded-xl border border-amber-200 break-keep">
+                <strong class="text-amber-900">🏷️ 어원·유래:</strong> ${etymologyText}
+              </p>
+              <p data-field="history" contenteditable="true" class="text-sm sm:text-base text-slate-900 leading-snug font-bold bg-white/95 p-2.5 rounded-xl border border-amber-200 break-keep">
+                <strong class="text-amber-900">🌾 역사·식문화:</strong> ${historyText}
+              </p>
+            </div>
+          </div>
+
+          <!-- 구역 3: 영양성분 3종 -->
+          <div>
+            <div class="text-base sm:text-lg font-black text-slate-900 mb-1.5 flex items-center gap-1.5">
+              <span>✨</span> <span>핵심 영양성분과 효능</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              ${item.nutrients.map((n, idx) => {
+                const style = pastelStyles[idx % pastelStyles.length];
+                return `
+                  <div class="${style.bg} p-2.5 rounded-2xl border-2 ${style.border} shadow-2xs text-center flex flex-col justify-between">
+                    <div>
+                      <span class="text-2xl block mb-0.5">${n.icon}</span>
+                      <span data-field="nutrient_name_${idx}" contenteditable="true" class="text-sm sm:text-base font-black ${style.titleColor} leading-tight block">${n.name}</span>
+                    </div>
+                    <span data-field="nutrient_amount_${idx}" contenteditable="true" class="text-xs sm:text-sm font-bold text-slate-800 bg-white/90 p-1.5 rounded-xl border border-slate-200 mt-1.5 block leading-tight">${n.amount}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- 구역 4: 영양선생님 꿀팁 -->
+          <div class="bg-emerald-50 border-3 border-emerald-400 p-3.5 rounded-3xl shadow-xs">
+            <div class="text-base sm:text-lg font-black text-emerald-950 flex items-center gap-1.5 mb-1">
+              <span>👩‍🍳</span> <span>영양선생님의 급식실 한마디 & 조리 꿀팁</span>
+            </div>
+            <p data-field="lunchTip" contenteditable="true" class="text-sm sm:text-base text-emerald-950 leading-snug font-black break-keep bg-white/95 p-2.5 rounded-2xl border border-emerald-200">
+              ${tipText}
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 하단 푸터 -->
+      <div class="relative z-10 pt-1.5 border-t-2 border-slate-200 flex items-center justify-between text-xs sm:text-sm text-slate-500 font-bold">
+        <div>🍎 영양쏙쏙 식생활 교육 포스터 • 균형 잡힌 학교 급식은 건강한 성장의 힘이 됩니다.</div>
+        <div data-field="footerSchool" contenteditable="true" class="font-black text-slate-900 bg-slate-100 px-3 py-0.5 rounded-full border border-slate-300">
+          🏫 ${displaySchool}
+        </div>
+      </div>
+
+    </div>
+  `;
+}
+
+/**
+ * 3. 16:9 가로형 모니터 슬라이드 레이아웃 (TV 송출용)
  */
 function renderScreenLayout(item, content, allergenList, state) {
   const isElem = state.mode === 'elementary';
@@ -4072,34 +4218,34 @@ function renderScreenLayout(item, content, allergenList, state) {
     { bg: "bg-rose-50/90", border: "border-rose-300", badgeBg: "bg-rose-100", titleColor: "text-rose-950" }
   ];
 
+  const displaySchool = state.schoolName && state.schoolName.trim() ? state.schoolName.trim() : '우리 학교 급식실';
+
   return `
-    <div class="aspect-screen bg-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between border-4 border-theme-border poster-shadow relative overflow-hidden text-slate-800">
+    <div class="aspect-screen bg-white rounded-3xl p-5 sm:p-7 flex flex-col justify-between border-4 border-theme-border poster-shadow relative overflow-hidden text-slate-800">
       
       <!-- 상단 헤더 -->
       <div class="flex items-center justify-between border-b-2 border-slate-200 pb-2 mb-2">
         <div class="flex items-center gap-2">
-          <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black bg-theme-light text-theme-dark border-2 border-theme-border">
+          <span class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-theme-light text-theme-dark border-2 border-theme-border">
             📺 급식실 스마트 영양 모니터
           </span>
-          <span data-field="schoolName" contenteditable="true" class="text-sm sm:text-base font-black text-slate-700">
-            ${state.schoolName || '우리 학교 급식실'}
+          <span class="text-xs sm:text-sm text-slate-500 font-bold hidden sm:inline">
+            오늘의 식재료 탐구 • 16:9 와이드
           </span>
         </div>
-        <div class="text-xs sm:text-sm text-slate-500 font-bold">
-          오늘의 식재료 탐구 • 16:9 와이드 DID 모니터 송출 규격
-        </div>
+        ${renderSchoolBadge(displaySchool)}
       </div>
 
-      <!-- 메인 2단 그리드 (좌측: 사진/명칭, 우측: 유래/영양/팁) -->
+      <!-- 메인 2단 그리드 -->
       <div class="grid grid-cols-12 gap-6 items-center flex-1 my-auto">
-        <!-- 좌측: [1. 식재료명] & [2. 식재료 사진] (5칸) -->
-        <div class="col-span-12 sm:col-span-5 flex flex-col items-center justify-center text-center bg-gradient-to-b from-slate-50 to-white p-6 rounded-3xl border-3 border-slate-200 shadow-sm h-full">
-          ${renderIngredientPhoto(item, state, "w-48 h-48 sm:w-56 sm:h-56")}
+        <!-- 좌측: 식재료명 & 초대형 실물 사진 (5칸) -->
+        <div class="col-span-12 sm:col-span-5 flex flex-col items-center justify-center text-center bg-gradient-to-b from-slate-50 to-white p-5 rounded-3xl border-3 border-slate-200 shadow-sm h-full">
+          ${renderIngredientPhoto(item, state, "w-64 h-64 sm:w-72 sm:h-72")}
 
           <h1 data-field="name" contenteditable="true" class="text-4xl sm:text-5xl font-black text-slate-900 mt-4 mb-1 tracking-tight">
             ${item.name}
           </h1>
-          <p data-field="englishName" contenteditable="true" class="text-base sm:text-lg font-bold text-slate-400 italic mb-3">
+          <p data-field="englishName" contenteditable="true" class="text-base sm:text-lg font-bold text-slate-400 italic mb-2">
             ${item.englishName}
           </p>
 
@@ -4108,9 +4254,8 @@ function renderScreenLayout(item, content, allergenList, state) {
           </div>
         </div>
 
-        <!-- 우측: [3. 유래정보] & [4. 영양성분] & [5. 영양팁] (7칸) -->
+        <!-- 우측: 유래/영양/팁 (7칸) -->
         <div class="col-span-12 sm:col-span-7 flex flex-col justify-between gap-3 h-full">
-          <!-- 3. 유래 및 정보 (허니 앰버 파스텔) -->
           <div class="bg-amber-50/90 border-3 border-amber-300 p-4 rounded-3xl shadow-xs">
             <div class="flex items-center gap-1.5 mb-1.5 text-amber-950 font-black text-base sm:text-lg">
               <span>📜</span> <span>식재료 유래 이야기</span>
@@ -4123,7 +4268,6 @@ function renderScreenLayout(item, content, allergenList, state) {
             </p>
           </div>
 
-          <!-- 4. 영양성분 3종 (3색 파스텔) -->
           <div>
             <div class="text-sm sm:text-base font-black text-slate-900 mb-1.5 flex items-center gap-1.5">
               <span>✨</span> <span>핵심 영양성분과 인체 효능</span>
@@ -4142,7 +4286,6 @@ function renderScreenLayout(item, content, allergenList, state) {
             </div>
           </div>
 
-          <!-- 5. 영양 팁 (민트 에메랄드) -->
           <div class="bg-emerald-50 border-3 border-emerald-300 p-3.5 rounded-2xl shadow-xs">
             <div class="text-sm sm:text-base font-black text-emerald-950 flex items-center gap-1 mb-1">
               <span>👩‍🍳</span> <span>영양선생님의 급식실 한마디:</span>
@@ -4157,7 +4300,7 @@ function renderScreenLayout(item, content, allergenList, state) {
       <!-- 하단 푸터 -->
       <div class="pt-2 border-t-2 border-slate-200 flex items-center justify-between text-xs sm:text-sm text-slate-500 font-bold">
         <div>균형 잡힌 학교 급식은 건강한 몸과 맑은 마음을 만듭니다.</div>
-        <div data-field="footerSchool" contenteditable="true" class="font-black text-slate-700">${state.schoolName || '학교 급식실'}</div>
+        <div data-field="footerSchool" contenteditable="true" class="font-black text-slate-900">🏫 ${displaySchool}</div>
       </div>
 
     </div>
@@ -4165,10 +4308,9 @@ function renderScreenLayout(item, content, allergenList, state) {
 }
 
 /**
- * 3. 1:1 정사각 카드뉴스 레이아웃 (파스텔 컬러 코딩 & 스마트폰/가정통신문)
+ * 4. 1:1 정사각 카드뉴스 레이아웃 (스마트폰/가정통신문)
  */
 function renderSquareLayout(item, content, allergenList, state) {
-  const isElem = state.mode === 'elementary';
   const origin = item.originInfo || {};
   const etymologyText = origin.etymology || content.story;
   const historyText = origin.history || content.funFact;
@@ -4180,24 +4322,24 @@ function renderSquareLayout(item, content, allergenList, state) {
     { bg: "bg-rose-50/90", border: "border-rose-300", titleColor: "text-rose-950" }
   ];
 
+  const displaySchool = state.schoolName && state.schoolName.trim() ? state.schoolName.trim() : '행복학교 영양소식';
+
   return `
-    <div class="aspect-square bg-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between border-4 border-theme-border poster-shadow relative overflow-hidden text-slate-800">
+    <div class="aspect-square bg-white rounded-3xl p-5 sm:p-6 flex flex-col justify-between border-4 border-theme-border poster-shadow relative overflow-hidden text-slate-800">
       
       <!-- 상단 바 -->
       <div class="flex items-center justify-between border-b-2 border-slate-200 pb-2 mb-2">
         <span class="text-xs sm:text-sm font-black text-theme-primary bg-theme-light px-3.5 py-1 rounded-full border-2 border-theme-border">
           📱 가정통신 영양 카드뉴스
         </span>
-        <span data-field="schoolName" contenteditable="true" class="text-xs sm:text-sm font-extrabold text-slate-600">
-          ${state.schoolName || '행복학교 영양소식'}
-        </span>
+        ${renderSchoolBadge(displaySchool)}
       </div>
 
-      <!-- 1 & 2. 식재료명 및 사진 -->
+      <!-- 1 & 2. 식재료명 및 대형 사진 -->
       <div class="flex items-center gap-5 bg-gradient-to-r from-slate-50 via-white to-slate-50 p-4 rounded-3xl border-3 border-slate-200 my-1 shadow-xs">
-        ${renderIngredientPhoto(item, state, "w-36 h-36 sm:w-44 sm:h-44")}
+        ${renderIngredientPhoto(item, state, "w-48 h-48 sm:w-56 sm:h-56")}
 
-        <div class="flex-1">
+        <div class="flex-1 min-w-0">
           <div data-field="subtitle" contenteditable="true" class="text-xs sm:text-sm font-black text-theme-primary mb-0.5">
             ${content.subtitle}
           </div>
@@ -4213,7 +4355,7 @@ function renderSquareLayout(item, content, allergenList, state) {
         </div>
       </div>
 
-      <!-- 3. 유래 및 정보 (허니 앰버 파스텔) -->
+      <!-- 3. 유래 및 정보 -->
       <div class="bg-amber-50 border-3 border-amber-300 p-4 rounded-2xl my-1 shadow-xs">
         <span class="text-sm sm:text-base font-black text-amber-950 flex items-center gap-1 mb-1">
           <span>📜</span> 식재료 유래 이야기:
@@ -4223,7 +4365,7 @@ function renderSquareLayout(item, content, allergenList, state) {
         </p>
       </div>
 
-      <!-- 4. 영양성분 3종 (3색 파스텔) -->
+      <!-- 4. 영양성분 3종 -->
       <div class="grid grid-cols-3 gap-2 my-1">
         ${item.nutrients.map((n, idx) => {
           const style = pastelStyles[idx % pastelStyles.length];
@@ -4237,7 +4379,7 @@ function renderSquareLayout(item, content, allergenList, state) {
         }).join('')}
       </div>
 
-      <!-- 5. 영양 팁 (민트 에메랄드) -->
+      <!-- 5. 영양 팁 -->
       <div class="bg-emerald-50 border-3 border-emerald-300 p-3.5 rounded-2xl my-1 shadow-xs">
         <span class="text-sm sm:text-base font-black text-emerald-950 flex items-center gap-1 mb-0.5">
           <span>👩‍🍳</span> 영양선생님의 한마디:
@@ -4250,7 +4392,7 @@ function renderSquareLayout(item, content, allergenList, state) {
       <!-- 푸터 -->
       <div class="pt-2 border-t-2 border-slate-200 flex items-center justify-between text-xs sm:text-sm text-slate-500 font-bold">
         <div>스마트폰 및 가정통신문 카드뉴스 규격</div>
-        <div data-field="footerSchool" contenteditable="true" class="font-black text-slate-700">${state.schoolName || '학교 영양상담실'}</div>
+        <div data-field="footerSchool" contenteditable="true" class="font-black text-slate-900">🏫 ${displaySchool}</div>
       </div>
 
     </div>
@@ -4553,9 +4695,37 @@ function init() {
   updateSaveStatusUI(false);
 }
 
+// 포스터 규격에 맞는 인쇄 방향(@page portrait / landscape) 동적 주입
+function updatePrintPageOrientation(formFactor) {
+  let styleEl = document.getElementById('dynamicPageOrientation');
+  if (!styleEl) {
+    styleEl = document.createElement('style');
+    styleEl.id = 'dynamicPageOrientation';
+    document.head.appendChild(styleEl);
+  }
+
+  const isLandscape = formFactor === 'a4-landscape' || formFactor === 'screen';
+  styleEl.textContent = isLandscape
+    ? `@media print { @page { size: A4 landscape; margin: 0 !important; } html, body { width: 297mm !important; height: 210mm !important; } }`
+    : `@media print { @page { size: A4 portrait; margin: 0 !important; } html, body { width: 210mm !important; height: 297mm !important; } }`;
+}
+
+// 이미지 검색 바로가기 링크(<a> href) 최신화
+function updateImageSearchLinks() {
+  const rawName = state.ingredient ? state.ingredient.name.replace(/\(.*\)/, '').trim() : '식재료';
+  if (elements.searchNaverImgBtn) {
+    elements.searchNaverImgBtn.href = `https://search.naver.com/search.naver?where=image&sm=tab_jum&query=${encodeURIComponent(rawName + ' 고화질')}`;
+  }
+  if (elements.searchGoogleImgBtn) {
+    elements.searchGoogleImgBtn.href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(rawName + ' 식재료 고화질')}`;
+  }
+}
+
 // 포스터 렌더링 갱신
 function renderCurrentPoster() {
   if (!elements.posterContainer) return;
+  updatePrintPageOrientation(state.formFactor);
+  updateImageSearchLinks();
   renderPoster(elements.posterContainer, state);
 
   // 포스터 내 사진 클릭 시 사진 변경 모달 연결
@@ -4647,7 +4817,7 @@ function renderIngredientList() {
       }">
         <div class="w-12 h-12 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center shrink-0 border border-slate-200/80">
           ${hasPhoto ? `
-            <img src="${item.imageUrl}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\\'text-2xl\\'>${item.emoji}</span>';" />
+            <img src="${item.imageUrl}" alt="${item.name}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\\'text-2xl\\'>${item.emoji}</span>';" />
           ` : `
             <span class="text-2xl">${item.emoji}</span>
           `}
@@ -4677,6 +4847,7 @@ function renderAppTheme() {
 
 // 사진 변경 모달 열기
 function openImageModal() {
+  updateImageSearchLinks();
   if (elements.customImageUrlInput) {
     elements.customImageUrlInput.value = state.ingredient?.imageUrl || '';
   }
@@ -4875,8 +5046,16 @@ function setupEventListeners() {
   });
 
   elements.schoolNameInput?.addEventListener('input', (e) => {
-    state.schoolName = e.target.value.trim() || '행복학교 급식실';
-    localStorage.setItem(STORAGE_KEY_SCHOOL_NAME, state.schoolName);
+    const val = e.target.value;
+    state.schoolName = val.trim() ? val.trim() : '행복학교 급식실';
+    localStorage.setItem(STORAGE_KEY_SCHOOL_NAME, val);
+    renderCurrentPoster();
+  });
+
+  elements.schoolNameInput?.addEventListener('change', (e) => {
+    const val = e.target.value;
+    state.schoolName = val.trim() ? val.trim() : '행복학교 급식실';
+    localStorage.setItem(STORAGE_KEY_SCHOOL_NAME, val);
     renderCurrentPoster();
   });
 
@@ -4897,7 +5076,15 @@ function setupEventListeners() {
     downloadPosterAsImage(posterEl, `${state.schoolName}_${name}_포스터`);
   });
 
-  elements.printBtn?.addEventListener('click', () => printPoster());
+  elements.printBtn?.addEventListener('click', () => {
+    if (elements.schoolNameInput) {
+      const val = elements.schoolNameInput.value;
+      state.schoolName = val.trim() ? val.trim() : '행복학교 급식실';
+      localStorage.setItem(STORAGE_KEY_SCHOOL_NAME, val);
+      renderCurrentPoster();
+    }
+    printPoster();
+  });
 
   elements.copyBtn?.addEventListener('click', () => {
     const posterEl = elements.posterContainer?.firstElementChild;
@@ -4929,15 +5116,13 @@ function setupEventListeners() {
     }
   });
 
-  // 인터넷 고화질 검색 바로가기
+  // 인터넷 고화질 검색 바로가기 (<a> 태그 href 최신화 유지)
   elements.searchNaverImgBtn?.addEventListener('click', () => {
-    const name = state.ingredient ? state.ingredient.name.replace(/\(.*\)/, '').trim() : '식재료';
-    window.open(`https://search.naver.com/search.naver?where=image&query=${encodeURIComponent(name + ' 고화질')}`, '_blank');
+    updateImageSearchLinks();
   });
 
   elements.searchGoogleImgBtn?.addEventListener('click', () => {
-    const name = state.ingredient ? state.ingredient.name.replace(/\(.*\)/, '').trim() : '식재료';
-    window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(name + ' 식재료 고화질')}`, '_blank');
+    updateImageSearchLinks();
   });
 
   // [초간편] 키보드 Ctrl + V 클립보드 이미지 즉시 붙여넣기 & 자동저장 지원

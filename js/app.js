@@ -181,9 +181,37 @@ function init() {
   updateSaveStatusUI(false);
 }
 
+// 포스터 규격에 맞는 인쇄 방향(@page portrait / landscape) 동적 주입
+function updatePrintPageOrientation(formFactor) {
+  let styleEl = document.getElementById('dynamicPageOrientation');
+  if (!styleEl) {
+    styleEl = document.createElement('style');
+    styleEl.id = 'dynamicPageOrientation';
+    document.head.appendChild(styleEl);
+  }
+
+  const isLandscape = formFactor === 'a4-landscape' || formFactor === 'screen';
+  styleEl.textContent = isLandscape
+    ? `@media print { @page { size: A4 landscape; margin: 0 !important; } html, body { width: 297mm !important; height: 210mm !important; } }`
+    : `@media print { @page { size: A4 portrait; margin: 0 !important; } html, body { width: 210mm !important; height: 297mm !important; } }`;
+}
+
+// 이미지 검색 바로가기 링크(<a> href) 최신화
+function updateImageSearchLinks() {
+  const rawName = state.ingredient ? state.ingredient.name.replace(/\(.*\)/, '').trim() : '식재료';
+  if (elements.searchNaverImgBtn) {
+    elements.searchNaverImgBtn.href = `https://search.naver.com/search.naver?where=image&sm=tab_jum&query=${encodeURIComponent(rawName + ' 고화질')}`;
+  }
+  if (elements.searchGoogleImgBtn) {
+    elements.searchGoogleImgBtn.href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(rawName + ' 식재료 고화질')}`;
+  }
+}
+
 // 포스터 렌더링 갱신
 function renderCurrentPoster() {
   if (!elements.posterContainer) return;
+  updatePrintPageOrientation(state.formFactor);
+  updateImageSearchLinks();
   renderPoster(elements.posterContainer, state);
 
   // 포스터 내 사진 클릭 시 사진 변경 모달 연결
@@ -275,7 +303,7 @@ function renderIngredientList() {
       }">
         <div class="w-12 h-12 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center shrink-0 border border-slate-200/80">
           ${hasPhoto ? `
-            <img src="${item.imageUrl}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\\'text-2xl\\'>${item.emoji}</span>';" />
+            <img src="${item.imageUrl}" alt="${item.name}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\\'text-2xl\\'>${item.emoji}</span>';" />
           ` : `
             <span class="text-2xl">${item.emoji}</span>
           `}
@@ -305,6 +333,7 @@ function renderAppTheme() {
 
 // 사진 변경 모달 열기
 function openImageModal() {
+  updateImageSearchLinks();
   if (elements.customImageUrlInput) {
     elements.customImageUrlInput.value = state.ingredient?.imageUrl || '';
   }
@@ -503,8 +532,16 @@ function setupEventListeners() {
   });
 
   elements.schoolNameInput?.addEventListener('input', (e) => {
-    state.schoolName = e.target.value.trim() || '행복학교 급식실';
-    localStorage.setItem(STORAGE_KEY_SCHOOL_NAME, state.schoolName);
+    const val = e.target.value;
+    state.schoolName = val.trim() ? val.trim() : '행복학교 급식실';
+    localStorage.setItem(STORAGE_KEY_SCHOOL_NAME, val);
+    renderCurrentPoster();
+  });
+
+  elements.schoolNameInput?.addEventListener('change', (e) => {
+    const val = e.target.value;
+    state.schoolName = val.trim() ? val.trim() : '행복학교 급식실';
+    localStorage.setItem(STORAGE_KEY_SCHOOL_NAME, val);
     renderCurrentPoster();
   });
 
@@ -525,7 +562,15 @@ function setupEventListeners() {
     downloadPosterAsImage(posterEl, `${state.schoolName}_${name}_포스터`);
   });
 
-  elements.printBtn?.addEventListener('click', () => printPoster());
+  elements.printBtn?.addEventListener('click', () => {
+    if (elements.schoolNameInput) {
+      const val = elements.schoolNameInput.value;
+      state.schoolName = val.trim() ? val.trim() : '행복학교 급식실';
+      localStorage.setItem(STORAGE_KEY_SCHOOL_NAME, val);
+      renderCurrentPoster();
+    }
+    printPoster();
+  });
 
   elements.copyBtn?.addEventListener('click', () => {
     const posterEl = elements.posterContainer?.firstElementChild;
@@ -557,15 +602,13 @@ function setupEventListeners() {
     }
   });
 
-  // 인터넷 고화질 검색 바로가기
+  // 인터넷 고화질 검색 바로가기 (<a> 태그 href 최신화 유지)
   elements.searchNaverImgBtn?.addEventListener('click', () => {
-    const name = state.ingredient ? state.ingredient.name.replace(/\(.*\)/, '').trim() : '식재료';
-    window.open(`https://search.naver.com/search.naver?where=image&query=${encodeURIComponent(name + ' 고화질')}`, '_blank');
+    updateImageSearchLinks();
   });
 
   elements.searchGoogleImgBtn?.addEventListener('click', () => {
-    const name = state.ingredient ? state.ingredient.name.replace(/\(.*\)/, '').trim() : '식재료';
-    window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(name + ' 식재료 고화질')}`, '_blank');
+    updateImageSearchLinks();
   });
 
   // [초간편] 키보드 Ctrl + V 클립보드 이미지 즉시 붙여넣기 & 자동저장 지원
